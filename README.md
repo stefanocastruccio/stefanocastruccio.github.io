@@ -1,4 +1,4 @@
-# Environmental Statistics Group website
+# Spatio-Temporal Statistics Group website
 
 - Edit text in `src/page.html`, colors and layout in `src/style.css`, animations in `src/site.js`.
 - Run `python3 build.py` to rebuild `index.html`, the only file the site needs. Commit it together with the change in `src/`.
