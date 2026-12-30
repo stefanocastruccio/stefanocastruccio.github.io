@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Environmental Statistics Group · Notre Dame</title>
+<meta name="description" content="Stefano Castruccio's research group at the University of Notre Dame: spatio-temporal statistics and physics-informed machine learning for climate, wind, air quality and water.">
+<style>/*CSS*/</style>
+</head>
+<body>
+<a class="skip" href="#news">Skip to content</a>
+<header class="bar">
+  <a class="mark" href="#top">Home</a>
+  <nav aria-label="Main"><a href="#research">Research</a><a href="#publications">Papers</a><a href="#presentations">Talks</a><a href="#awards">Awards</a><a href="#group">Group</a></nav>
+</header>
+<main id="home">
+<span id="top"></span>
+<section id="swarm" class="earth">
+  <div class="earth-text">
+    <h1>We predict the planet, and say how sure we are.</h1>
+  </div>
+  <div class="earth-pic"><canvas id="dots" role="img" aria-label="Animated dots that form scenes from the group's research. The text beside it describes each scene."></canvas></div>
+  <div class="earth-fc">
+    <p id="stitle" class="stitle"></p>
+    <p id="sline" class="sline"></p>
+    <p><a id="slink" href="#research"></a></p>
+    <div class="snav"><div id="spick" role="group" aria-label="Choose a scene"></div><button id="splay">Pause</button></div>
+  </div>
+</section>
+
+<section id="news" class="wrap">
+  <h2>News</h2>
+  <div class="year"><h3>December 2026</h3><ul class="papers">
+    <li><a href="https://doi.org/10.1007/jhep12(2026)020">Modeling Falling Backgrounds with Exponential Mixtures</a><span>With Austin Townsend, Marc Osherson and Mike Hildreth. Accepted in the Journal of High Energy Physics.</span></li>
+    <li><a href="https://arxiv.org/abs/2611.41317">Re-entering Thirty Years of Spatial Prediction Contests and Designing the Next</a><span>Solo paper, now on arXiv.</span></li>
+    <li><a href="https://arxiv.org/abs/2612.10006">A general framework for identifiability and estimation of microergodic parameters: the Matérn model and beyond</a><span>Solo paper, now on arXiv.</span></li>
+    <li><a href="https://arxiv.org/abs/2612.19977">Efficient estimation for Gaussian fields under infill asymptotics: a unified theory</a><span>Solo paper, now on arXiv.</span></li>
+  </ul></div>
+  <div class="year"><h3>September 2026</h3><ul class="papers">
+    <li><a href="https://doi.org/10.1175/aies-d-26-0059.1">Local overfitting in machine learning models drives spatially uneven performance in atmospheric observations</a><span>With Zhehao Liang and Paola Crippa. Accepted in Artificial Intelligence for the Earth Systems.</span></li>
+  </ul></div>
+  <div class="year"><h3>August 2026</h3><ul class="papers">
+    <li><a href="https://doi.org/10.1002/env.70119">Spatial-awared deep echo state networks for high-resolution spatio-temporal wind speed nowcasting</a><span>With Zipei Geng and Marc Genton. Accepted in Environmetrics.</span></li>
+  </ul></div>
+</section>
+</main>
+<main id="deep" hidden>
+<section class="wrap">
+  <h1 id="research" tabindex="-1">Research</h1>
+  <p class="lead">Physics, statistics and machine learning for a changing environment. Everything below is live, so please touch things.</p>
+  <nav class="toc" aria-label="Research directions"><a href="#fluids">Fluid dynamics</a><a href="#infill">Infill asymptotics</a><a href="#climate">Emulators</a><a href="#wind-energy">Wind energy</a><a href="#air-quality">Air quality</a></nav>
+
+  <article id="fluids" class="demo">
+    <div class="demo-text"><h3>Scientific AI for fluid dynamics</h3>
+    <p>Our neural networks learn from data and from the Navier–Stokes equations at the same time. This live demo shows why that helps, using a simpler model than a neural network. The flow is measured only at the red crosses, and the two panels below try to rebuild all of it from those readings.</p>
+    <ul class="refs"><li><a href="https://doi.org/10.1080/01621459.2026.2632865">A Physics-Informed Spatiotemporal Deep Learning Framework for Turbulent Systems</a> <span>JASA, 2026</span></li><li><a href="https://doi.org/10.1080/01621459.2024.2422131">A Physics-Informed, Deep Double Reservoir Network for Forecasting Boundary Layer Velocity</a> <span>JASA, 2025</span></li><li><a href="https://doi.org/10.1109/tnnls.2025.3577508">Bayesian Neural Networks with Physics-Informed Priors with Application to Boundary Layer Velocity</a> <span>IEEE TNNLS, 2025</span></li></ul></div>
+    <canvas id="fluid" class="wide" tabindex="0" aria-label="Live fluid simulation with an object in the flow. Arrow keys move the object."></canvas>
+    <div class="twin"><figure><canvas id="recD" role="img" aria-label="The flow rebuilt from the sensors alone"></canvas><figcaption><b>Data only</b><span>Error <b id="eD"></b></span></figcaption></figure>
+    <figure><canvas id="recP" role="img" aria-label="The flow rebuilt from the sensors and the equations"></canvas><figcaption><b>Data and physics</b><span>Error <b id="eP"></b></span></figcaption></figure></div>
+    <div class="ctl"><label>Ground heat <input id="heat" type="range" min="0" max="100" value="90"></label><label>Wind <input id="speed" type="range" min="10" max="100" value="24"></label><label>Sensors <input id="nsens" type="range" min="4" max="60" value="30"></label>
+    <button id="shape">Object: disc</button><button id="refluid">Restart the physics model</button></div>
+    <p class="note">Drag the object, or click to place it. Both models use the same readings and the same statistics. The second one also knows the equations, on a coarser grid.</p>
+  </article>
+
+  <article id="infill" class="demo">
+    <div class="demo-text"><h3>What can infinite data teach you?</h3>
+    <p>Keep adding sensors inside the same region and you might expect to learn everything. You don't. The variance and the range of the field stay uncertain forever, but in this model the variance divided by the range can be learned as precisely as you like. Quantities like that are called <em>microergodic</em>, and we work out which ones exist and how precisely they can be known.</p>
+    <ul class="refs"><li><a href="https://arxiv.org/abs/2612.10006">A general framework for identifiability and estimation of microergodic parameters: the Matérn model and beyond</a> <span>arXiv, 2026</span></li><li><a href="https://arxiv.org/abs/2612.19977">Efficient estimation for Gaussian fields under infill asymptotics: a unified theory</a> <span>arXiv, 2026</span></li></ul></div>
+    <div class="pair"><figure><canvas id="path" role="img" aria-label="One random field observed at more and more points in a fixed region"></canvas><figcaption>One field, and where we measure it</figcaption></figure>
+    <figure><canvas id="like" role="img" aria-label="Estimates of variance and range from 60 fields, collapsing onto a line as points are added"></canvas><figcaption>Estimates from 60 fields</figcaption></figure></div>
+    <p class="key ikey"><span class="ring">True value</span><span class="dash">Same variance ÷ range as the truth</span></p>
+    <p class="note">Add points and the estimates fall onto the line, but stay spread out along it.</p>
+    <div class="ctl"><button id="dbl" class="solid">Double the points</button><label>Points <input id="npts" type="range" min="3" max="13" value="4"></label><button id="refield">New fields</button>
+    <p class="read iread" aria-live="polite"><span><b id="nn"></b> points</span><span>variance ±<b id="ev"></b></span><span>range ±<b id="er"></b></span><span>variance ÷ range ±<b id="et"></b></span></p></div>
+  </article>
+
+  <article id="climate" class="demo">
+    <div class="demo-text"><h3>Computationally efficient emulators</h3>
+    <p>Climate models produce petabytes of output. We learn their statistics and generate new, equally plausible climates, so far less has to be stored. This work won the 2024 Gordon Bell Prize for Climate Modelling.</p>
+    <ul class="refs"><li><a href="https://doi.org/10.1109/sc41406.2024.00008">Boosting Earth System Model Outputs And Saving PetaBytes in Their Storage Using Exascale Climate Emulators</a> <span>SC, 2024</span></li><li><a href="https://doi.org/10.1007/s13253-022-00518-x">Saving storage in climate ensembles: A model-based stochastic approach (with discussion)</a> <span>JABES, 2023</span></li><li><a href="https://doi.org/10.1080/00401706.2015.1027068">Compressing an Ensemble with Statistical Models: An Algorithm for Global 3D Spatio-Temporal Temperature</a> <span>Technometrics, 2016</span></li></ul></div>
+    <div class="farm">
+    <figure><canvas id="globe" tabindex="0" aria-label="Globe of simulated temperature. Arrow keys turn it, Enter chooses the place at the centre."></canvas></figure>
+    <div>
+    <p class="read" aria-live="polite"><span><b id="place"></b></span><span>Climate no. <b id="seed"></b>: <b id="here"></b></span></p>
+    <canvas id="hist" role="img" aria-label="Histogram of temperature at the chosen place across 300 generated climates"></canvas>
+    <p class="note">The same place in 300 generated climates, 90% of them between <span id="span"></span>. The white line is the one on the globe.</p>
+    <div class="row"><button id="again" class="solid">Generate another</button><label>Warming <input id="warm" type="range" min="0" max="30" value="0"> <b id="wv">+0.0 °C</b></label></div></div></div>
+  </article>
+
+  <article id="wind-energy" class="demo">
+    <div class="demo-text"><h3>Wind energy in Saudi Arabia</h3>
+    <p>With colleagues at KAUST, we study where the wind blows best, how reliable it is and how to forecast it. Click the map to build a wind farm and see how much energy it gives.</p>
+    <ul class="refs"><li><a href="https://doi.org/10.1093/jrsssc/qlaf045">Modeling High-Resolution Spatio-Temporal Wind with Deep Echo State Networks and Stochastic Partial Differential Equations</a> <span>JRSS-C, 2026</span></li><li><a href="https://doi.org/10.1214/23-aoas1770">Sensitivity Analysis of Wind Energy Resources with Bayesian non-Gaussian and nonstationary Functional ANOVA</a> <span>AOAS, 2024</span></li><li><a href="https://doi.org/10.1016/j.apenergy.2020.115085">Closing the Gap between Wind Energy Targets and Implementation for Emerging Countries</a> <span>Applied Energy, 2020</span></li></ul></div>
+    <div class="joined"><canvas id="wmap" tabindex="0" aria-label="Map of wind in Saudi Arabia. Click to add or remove a wind farm. Arrow keys move a marker and Enter places a farm."></canvas><canvas id="wpow" role="img" aria-label="Total power of the wind farms through one week"></canvas></div>
+    <p class="read" aria-live="polite"><span><b id="wgwh"></b> GWh a year</span><span><b id="wcf"></b> of full power on average</span></p>
+    <div class="row"><button id="wbest" class="solid">Best 5 places</button><button id="wclear">Clear</button><button id="wseason">Season: winter</button></div>
+    <p class="note">Brighter means more energy. Tap a farm to remove it. Each farm has 100 turbines of 4 MW. Wind: Global Wind Atlas and ERA5 via Open-Meteo, 2023.</p>
+  </article>
+
+  <article id="air-quality" class="demo">
+    <div class="demo-text"><h3>Air quality</h3>
+    <p>A city has only a few official air monitors. Residents with low-cost sensors can fill the gaps, if the statistics can handle their noise. Tap the map to add a sensor, and watch it get better.</p>
+    <ul class="refs"><li><a href="https://doi.org/10.1093/jrsssc/qlaf007">High-Resolution Urban Air Quality Monitoring from Citizen Science Data with Echo-State Transformer Networks</a> <span>JRSS-C, 2025</span></li><li><a href="https://doi.org/10.1214/22-aoas1683">Calibration of Spatio-Temporal Forecasts from Citizen Science Urban Air Pollution Data with Sparse Recurrent Neural Networks</a> <span>AOAS, 2023</span></li><li><a href="https://doi.org/10.1016/s2542-5196(20)30224-2">Short-Term and Long-Term Health Impacts of Air Pollution Reductions from COVID-19 Lockdowns in China and Europe: A Modelling Study</a> <span>The Lancet Planetary Health, 2020</span></li></ul></div>
+    <div class="farm">
+    <figure><canvas id="amap" tabindex="0" aria-label="Estimated air pollution over San Francisco. Tap to add a resident's sensor, or use the buttons."></canvas><figcaption class="key"><span class="off">Official monitor</span><span style="--c:#fff">Resident's sensor</span><span style="--c:#24434a">Not known well yet</span></figcaption></figure>
+    <div>
+    <p class="read" aria-live="polite"><span><b id="aknown"></b> of the city known well</span><span>average error <b id="aerr"></b></span></p>
+    <div class="row"><button id="aadd" class="solid">Add 10 residents</button><button id="aclear">Start over</button></div>
+    <p class="note">San Francisco, with simulated pollution and monitor positions. Streets: DataSF.</p></div></div>
+  </article>
+</section>
+</main>
+<main id="pubs" hidden>
+<section class="wrap">
+  <h1 id="publications" tabindex="-1">Publications</h1>
+  <label class="find">Search <input id="q" type="search" placeholder="Title, author, journal or year"></label>
+  <p id="found" class="note" aria-live="polite"></p>
+  <div class="year"><h2>Preprints</h2><ol class="papers">
+    <li data-n="3"><a href="https://arxiv.org/abs/2611.41317">Re-entering Thirty Years of Spatial Prediction Contests and Designing the Next</a><span>Castruccio, S.</span><i>arXiv:2611.41317, 2026</i></li>
+    <li data-n="2"><a href="https://arxiv.org/abs/2612.19977">Efficient estimation for Gaussian fields under infill asymptotics: a unified theory</a><span>Castruccio, S.</span><i>arXiv:2612.19977, 2026</i></li>
+    <li data-n="1"><a href="https://arxiv.org/abs/2612.10006">A general framework for identifiability and estimation of microergodic parameters: the Matérn model and beyond</a><span>Castruccio, S.</span><i>arXiv:2612.10006, 2026</i></li>
+  </ol></div>
+  <div class="year"><h2>2026</h2><ol class="papers">
+    <li data-n="64"><a href="https://doi.org/10.1080/01621459.2026.2632865">A Physics-Informed Spatiotemporal Deep Learning Framework for Turbulent Systems</a><span>Menicali, L., Grace, A., Richter, D.H. and Castruccio, S.</span><i>Journal of the American Statistical Association – Applications and Case Studies, 121(555), 1828–1839</i></li>
+    <li data-n="63"><a href="https://doi.org/10.1007/jhep12(2026)020">Modeling Falling Backgrounds with Exponential Mixtures</a><span>Townsend, A., Osherson, M., Hildreth, M. and Castruccio, S.</span><i>Journal of High Energy Physics, 20</i></li>
+    <li data-n="62"><a href="https://doi.org/10.1175/aies-d-26-0059.1">Local Overfitting in Machine Learning Models Drives Spatially Uneven Performance in Atmospheric Observations</a><span>Liang, Z., Crippa, P. and Castruccio, S.</span><i>Artificial Intelligence for the Earth Systems, 5(4), e260059</i></li>
+    <li data-n="61"><a href="https://doi.org/10.1002/env.70119">Spatial-Awared Deep Echo State Networks for High-Resolution Spatio-Temporal Wind Speed Nowcasting</a><span>Geng, Z., Castruccio, S. and Genton, M.G.</span><i>Environmetrics, 37(6), e70119</i></li>
+    <li data-n="60"><a href="https://doi.org/10.1029/2026jh001234">CESAR: A Convolutional Echo State AutoencodeR for High-Resolution Wind Forecasting</a><span>Bonas, M., Giani, P., Crippa, P. and Castruccio, S.</span><i>Journal of Geophysical Research: Machine Learning and Computation, 3(4), e2026JH001234</i></li>
+    <li data-n="59"><a href="https://doi.org/10.1021/acs.est.5c17818">A Spatiotemporal Physics-Motivated State-Space Model of Lake Temperature Profiles</a><span>Menicali, L., Bolster, D., Richter, D.H., Jane, S.F., Jones, S. and Castruccio, S.</span><i>Environmental Science &amp; Technology, 60(21), 15089–15100</i></li>
+    <li data-n="58"><a href="https://doi.org/10.1093/jrssig/qmag041">Chug, Run, Repeat: A Statistical Analysis of Beer Mile Performance</a><span>Menicali, L., Nicholson, N., Rohatgi, R., Aznaran, F. and Castruccio, S.</span><i>Significance, 23(4), 8–13</i></li>
+    <li data-n="57"><a href="https://doi.org/10.1093/jrsssc/qlaf045">Modeling High-Resolution Spatio-Temporal Wind with Deep Echo State Networks and Stochastic Partial Differential Equations</a><span>Wang, K., Kim, M., Castruccio, S. and Genton, M.G.</span><i>Journal of the Royal Statistical Society – Series C, 75(2), 303–319</i></li>
+  </ol></div>
+  <div class="year"><h2>2025</h2><ol class="papers">
+    <li data-n="56"><a href="https://doi.org/10.1109/tnnls.2025.3577508">Bayesian Neural Networks with Physics-Informed Priors with Application to Boundary Layer Velocity</a><span>Menicali, L., Richter, D.H. and Castruccio, S.</span><i>IEEE Transactions on Neural Networks and Learning Systems, 36(10), 18048–18061</i></li>
+    <li data-n="55"><a href="https://doi.org/10.1093/jrsssc/qlaf007">High-Resolution Urban Air Quality Monitoring from Citizen Science Data with Echo-State Transformer Networks</a><span>Bonas, M. and Castruccio, S.</span><i>Journal of the Royal Statistical Society – Series C, 74(4), 905–924</i></li>
+    <li data-n="54"><a href="https://doi.org/10.1080/01621459.2024.2422131">A Physics-Informed, Deep Double Reservoir Network for Forecasting Boundary Layer Velocity</a><span>Bonas, M., Richter, D.H. and Castruccio, S.</span><i>Journal of the American Statistical Association – Applications and Case Studies, 120(550), 618–630</i></li>
+    <li data-n="53"><a href="https://doi.org/10.1002/env.2864">Assessing Predictability of Environmental Time Series with Statistical and Machine Learning Models (with discussion)</a><span>Bonas, M., Datta, A., Wikle, C.W., Boone, E.L., Alamri, F.S., Hari, B.V., Kavila, I., Simmons, S.J., Jarvis, S.M., Burr, W.S., Pagendam, D., Chang, W. and Castruccio, S.</span><i>Environmetrics, 36(1), e2864</i></li>
+    <li data-n="52"><a href="https://doi.org/10.1007/s11222-024-10551-0">A Neural Network-Based Adaptive Cut-Off Approach to Normality Testing for Dependent Data</a><span>Kim, M., Genton, M.G., Huser, R. and Castruccio, S.</span><i>Statistics and Computing, 35, 22</i></li>
+  </ol></div>
+  <div class="year"><h2>2024</h2><ol class="papers">
+    <li data-n="51"><a href="https://doi.org/10.1109/sc41406.2024.00008">Boosting Earth System Model Outputs And Saving PetaBytes in Their Storage Using Exascale Climate Emulators</a><span>Abdulah, S., Baker, A.H., Bosilca, G., Cao, Q., Castruccio, S., Genton, M.G., Keyes, D.E., Khalid, Z., Ltaief, H., Song, Y., Stenchikov, G. and Sun, Y.</span><i>2024 SC24: International Conference for High Performance Computing, Networking, Storage and Analysis, 12–23, Atlanta, GA (2024 Gordon Bell Prize for Climate Modeling)</i></li>
+    <li data-n="50"><a href="https://doi.org/10.1002/env.2855">Catalysing Virtual Collaboration: The Experience of the Remote TIES Working Groups</a><span>Meis, M., Pirani, M., Euan, C., Castruccio, S., Simmons, S., Stroud, J., Blangiardo, M., Wikle, C.K., Wheeler, M., Naumova, E., Bravo, L., Miller, C. and Gel, Y.</span><i>Environmetrics, 35(6), e2855</i></li>
+    <li data-n="49"><a href="https://doi.org/10.1029/2024jh000291">Forecasting High Resolution Precipitation Events with Logistic Echo State Networks</a><span>Moncada Morales, L.N., Bonas, M., Castruccio, S. and Crippa, P.</span><i>Journal of Geophysical Research: Machine Learning and Computation, 1, e2024JH000291</i></li>
+    <li data-n="48"><a href="https://doi.org/10.5194/gmd-17-1041-2024">A Stochastic Parametrization of Ice Sheet Surface Mass Balance for the Stochastic Ice-Sheet and Sea-Level System Model (StISSM v1.0)</a><span>Ultee, L., Robel, A.A. and Castruccio, S.</span><i>Geoscientific Model Development, 17, 1041–1057</i></li>
+    <li data-n="47"><a href="https://doi.org/10.1214/23-aoas1770">Sensitivity Analysis of Wind Energy Resources with Bayesian non-Gaussian and nonstationary Functional ANOVA</a><span>Zhang, J., Crippa, P., Genton, M.G. and Castruccio, S.</span><i>Annals of Applied Statistics, 18(1), 23–41</i></li>
+    <li data-n="46"><a href="https://doi.org/10.1002/env.2833">Calibrated Forecasts of Quasi-Periodic Climate Processes with Deep Echo State Networks and Penalized Quantile Regression</a><span>Bonas, M., Wikle, C. and Castruccio, S.</span><i>Environmetrics, 35(1), e2833</i></li>
+    <li data-n="45"><a href="https://doi.org/10.1093/jrsssc/qlad084">High Resolution Global Precipitation Downscaling with Latent Gaussian Models and Nonstationary SPDE Structure</a><span>Zhang, J., Bonas, M., Bolster, D., Fuglstad, G.-A. and Castruccio, S.</span><i>Journal of the Royal Statistical Society – Series C, 73(1), 65–81</i></li>
+  </ol></div>
+  <div class="year"><h2>2023</h2><ol class="papers">
+    <li data-n="44"><a href="https://doi.org/10.1029/2023gh000854">Uncertainty reduction and environmental justice in air pollution epidemiology: the importance of minority representation</a><span>Alifa, M., Castruccio, S., Bolster, D., Bravo, M. and Crippa, P.</span><i>GeoHealth, 7(10), e2023GH000854</i></li>
+    <li data-n="43"><a href="https://doi.org/10.1214/22-aoas1683">Calibration of Spatio-Temporal Forecasts from Citizen Science Urban Air Pollution Data with Sparse Recurrent Neural Networks</a><span>Bonas, M. and Castruccio, S.</span><i>Annals of Applied Statistics, 17(3), 1820–1840</i></li>
+    <li data-n="42"><a href="https://doi.org/10.1007/s13253-022-00518-x">Saving storage in climate ensembles: A model-based stochastic approach (with discussion)</a><span>Huang, H., Castruccio, S., Baker, A. and Genton, M.G.</span><i>Journal of Agricultural, Biological and Environmental Sciences, 28, 324–344</i></li>
+    <li data-n="41"><a href="https://doi.org/10.1002/env.2772">An Illustration of Model Agnostic Explainability Methods Applied to Environmental Data</a><span>Wikle, C.W., Datta, A., Hari, B.V., Boone, E.L., Sahoo, I., Kavila, I., Castruccio, S., Simmons, S.J., Burr, W.S. and Chang, W.</span><i>Environmetrics, 34(1), e2772</i></li>
+  </ol></div>
+  <div class="year"><h2>2022</h2><ol class="papers">
+    <li data-n="40"><a href="https://doi.org/10.1016/j.envres.2022.113587">Information entropy tradeoffs for efficient uncertainty reduction in estimates of air pollution mortality</a><span>Alifa, M., Castruccio, S., Bolster, D., Bravo, M. and Crippa, P.</span><i>Environmental Research, 212, 113587</i></li>
+    <li data-n="39"><a href="https://doi.org/10.1111/rssc.12540">Forecasting High-Frequency Spatio-Temporal Wind Power with Dimensionally Reduced Echo State Networks</a><span>Huang, H., Castruccio, S. and Genton, M.G.</span><i>Journal of the Royal Statistical Society – Series C, 71(2), 449–466</i></li>
+    <li data-n="38"><a href="https://doi.org/10.1002/sta4.431">A Stochastic Locally Diffusive Model with Neural Network-Based Deformations for Global Sea Surface Temperature</a><span>Hu, W., Fuglstad, G.-A. and Castruccio, S.</span><i>Stat, 11(1), e431</i></li>
+  </ol></div>
+  <div class="year"><h2>2021</h2><ol class="papers">
+    <li data-n="37"><a href="https://doi.org/10.1007/s11869-021-01072-0">Assessing Urban Mortality from Wildfires with a Citizen Science Network</a><span>Shen, P., Crippa, P. and Castruccio, S.</span><i>Air Quality, Atmosphere &amp; Health, 14, 2015–2027</i></li>
+    <li data-n="36"><a href="https://doi.org/10.1214/21-aoas1460">Assessing the Reliability of Wind Power Operations under a Changing Climate with a Non-Gaussian Bias Correction</a><span>Zhang, J., Crippa, P., Genton, M.G. and Castruccio, S.</span><i>Annals of Applied Statistics, 15(4), 1831–1849</i></li>
+    <li data-n="35"><a href="https://doi.org/10.1175/jcli-d-21-0083.1">Approximating the Internal Variability of Bias-Corrected Global Temperature Projections with Spatial Stochastic Generators</a><span>Hu, W. and Castruccio, S.</span><i>Journal of Climate, 34(20), 8409–8418</i></li>
+    <li data-n="34"><a href="https://doi.org/10.1364/ao.435918">Spatial Modeling of MIR Spectral Data With Thermal Compensation Using INLA</a><span>Aquino, B., Castruccio, S., Gupta, V. and Howard, S.</span><i>Applied Optics, 60(27), 8609–8615</i></li>
+    <li data-n="33"><a href="https://doi.org/10.1016/j.apenergy.2021.117378">A temporal model for vertical extrapolation of wind speed and wind energy assessment</a><span>Crippa, P., Alifa, M., Bolster, D., Genton, M.G. and Castruccio, S.</span><i>Applied Energy, 301, 117378</i></li>
+    <li data-n="32"><a href="https://doi.org/10.1080/10618600.2020.1814789">Improving Bayesian Local Spatial Models in Large Data Sets</a><span>Lenzi, A., Castruccio, S., Rue, H. and Genton, M.G.</span><i>Journal of Computational and Graphical Statistics, 30(2), 349–359</i></li>
+    <li data-n="31"><a href="https://doi.org/10.1007/s10687-020-00384-1">Assessing the Risk of Disruption of Wind Turbine Operations in Saudi Arabia using Bayesian Spatial Extremes</a><span>Chen, W., Castruccio, S. and Genton, M.G.</span><i>Extremes, 24(2), 267–292</i></li>
+    <li data-n="30"><a href="https://doi.org/10.1016/j.atmosenv.2020.118004">High Spatial Resolution WRF-Chem Model over Asia: Physics and Chemistry Evaluation</a><span>Sicard, P., Crippa, P., De Marco, A., Castruccio, S., Giani, P., Cuesta, J., Paoletti, E., Feng, Z. and Anav, A.</span><i>Atmospheric Environment, 244, 118004</i></li>
+  </ol></div>
+  <div class="year"><h2>2020</h2><ol class="papers">
+    <li data-n="29"><a href="https://doi.org/10.1002/env.2628">A High-Resolution Bi-Level Skew-t Stochastic Generator for Assessing Saudi Arabia&#x27;s Wind Energy Resources (with discussion)</a><span>Tagle, F., Genton, M.G., Yip, A., Mostamandi, S., Stenchikov, G. and Castruccio, S.</span><i>Environmetrics, 31(7), e2628</i></li>
+    <li data-n="28"><a href="https://doi.org/10.1016/s2542-5196(20)30224-2">Short-Term and Long-Term Health Impacts of Air Pollution Reductions from COVID-19 Lockdowns in China and Europe: A Modelling Study</a><span>Giani, P., Castruccio, S., Anav, A., Howard, S., Hu, W. and Crippa, P.</span><i>The Lancet Planetary Health, 4(10), e474–e482</i></li>
+    <li data-n="27"><a href="https://doi.org/10.1016/j.csda.2020.107018">Marginally Parametrized Spatio-Temporal Models and Stepwise Maximum Likelihood Estimation</a><span>Edwards, M., Castruccio, S. and Hammerling, D.</span><i>Computational Statistics and Data Analysis, 151, 107018</i></li>
+    <li data-n="26"><a href="https://doi.org/10.1214/20-aoas1340">Compression of Climate Simulations with a Nonstationary Global Spatio-Temporal SPDE Model</a><span>Fuglstad, G.-A. and Castruccio, S.</span><i>Annals of Applied Statistics, 14(2), 542–559</i></li>
+    <li data-n="25"><a href="https://doi.org/10.1016/j.apenergy.2020.115085">Closing the Gap between Wind Energy Targets and Implementation for Emerging Countries</a><span>Giani, P., Tagle, F., Genton, M.G., Castruccio, S. and Crippa, P.</span><i>Applied Energy, 269, 115085</i></li>
+    <li data-n="24"><a href="https://doi.org/10.1016/j.spasta.2019.100398">A Hierarchical bi-Resolution Spatial Skew-t Model</a><span>Tagle, F., Castruccio, S. and Genton, M.G.</span><i>Spatial Statistics, 35, 100398</i></li>
+  </ol></div>
+  <div class="year"><h2>2019</h2><ol class="papers">
+    <li data-n="23"><a href="https://doi.org/10.1175/jcli-d-19-0280.1">Reproducing Internal Variability with Few Ensemble Runs</a><span>Castruccio, S., Hu, Z., Sanderson, B., Karspeck, A. and Hammerling, D.</span><i>Journal of Climate, 32, 8511–8522</i></li>
+    <li data-n="22"><a href="https://doi.org/10.1007/s13253-019-00352-8">A multivariate Global Spatio-Temporal Stochastic Generator for Climate Ensembles</a><span>Edwards, M., Castruccio, S. and Hammerling, D.</span><i>Journal of Agricultural, Biological and Environmental Sciences, 24(3), 464–483</i></li>
+    <li data-n="21"><a href="https://doi.org/10.5705/ss.202017.0474">A Stochastic Generator of Global Monthly Wind Energy with Tukey g-and-h Autoregressive Processes</a><span>Jeong, J., Yan, Y., Castruccio, S. and Genton, M.G.</span><i>Statistica Sinica, 29, 1105–1126</i></li>
+    <li data-n="20"><a href="https://doi.org/10.1111/jtsa.12437">A Non-Gaussian Spatio-Temporal Model for Daily Wind Speeds Based on a Multivariate Skew-t Distribution</a><span>Tagle, F., Castruccio, S., Crippa, P. and Genton, M.G.</span><i>Journal of Time Series Analysis, 40, 312–326</i></li>
+    <li data-n="19"><a href="https://doi.org/10.1002/env.2555">Axially Symmetric Models for Global Data: a Journey between Geostatistics and Stochastic Generators</a><span>Porcu, E., Castruccio, S., Alegría, A. and Crippa, P.</span><i>Environmetrics, 30(1), e2555</i></li>
+    <li data-n="18"><a href="https://doi.org/10.1111/rssa.12381">Visualising Spatio-Temporal Models with Virtual Reality: From Fully Immersive Environments to Apps in Stereoscopic View (with discussion)</a><span>Castruccio, S., Genton, M.G. and Sun, Y.</span><i>Journal of the Royal Statistical Society – Series A, 182(2), 379–387 (read before the Royal Statistical Society on September 5th, 2018)</i></li>
+  </ol></div>
+  <div class="year"><h2>2018</h2><ol class="papers">
+    <li data-n="17"><a href="https://doi.org/10.1029/2017jd028212">Current and Future Estimates of Wind Energy Potential over Saudi Arabia</a><span>Chen, W., Castruccio, S., Genton, M.G. and Crippa, P.</span><i>Journal of Geophysical Research – Atmospheres, 123, 6443–6459</i></li>
+    <li data-n="16"><a href="https://doi.org/10.1111/biom.12844">A Scalable Multi-Resolution Spatio-Temporal Model for Brain Activation and Connectivity in fMRI Data</a><span>Castruccio, S., Ombao, H. and Genton, M.G.</span><i>Biometrics, 74, 823–833</i></li>
+    <li data-n="15"><a href="https://doi.org/10.1016/j.spl.2018.02.026">Principles for Statistical Inference on Big Spatio-Temporal Data from Climate Models</a><span>Castruccio, S. and Genton, M.G.</span><i>Statistics and Probability Letters, 136, 92–96</i></li>
+    <li data-n="14"><a href="https://doi.org/10.1088/1748-9326/aab325">Impact of the 2015 Wildfires on Malaysian Air Quality and Exposure: A Comparative Study of Observed and Modeled Data</a><span>Mead, M.I., Castruccio, S., Latif, M.T., Nadzir, M.S.M., Dominick, D., Thota, A. and Crippa, P.</span><i>Environmental Research Letters, 13(4), 044023</i></li>
+    <li data-n="13"><a href="https://doi.org/10.1214/17-aoas1105">Reducing Storage of Global Wind Ensembles with Stochastic Generators</a><span>Jeong, J., Castruccio, S., Crippa, P. and Genton, M.G.</span><i>Annals of Applied Statistics, 12(1), 490–509</i></li>
+  </ol></div>
+  <div class="year"><h2>2017</h2><ol class="papers">
+    <li data-n="12"><a href="https://doi.org/10.1109/pst.2017.00026">Smartphone Continuous Authentication Using Deep Learning Autoencoders</a><span>Parreno-Centeno, M., van Moorsel, A. and Castruccio, S.</span><i>15th Annual Conference on Privacy, Security and Trust (PST), Calgary, Canada</i></li>
+    <li data-n="11"><a href="https://doi.org/10.1002/2016jd026021">Forecasting Ultrafine Particle Concentrations from Satellite and In-Situ Observations</a><span>Crippa, P., Castruccio, S. and Pryor, S.C.</span><i>Journal of Geophysical Research – Atmospheres, 122(3), 1828–1837</i></li>
+    <li data-n="10"><a href="https://doi.org/10.1111/rssc.12167">An Evolutionary Spectrum Approach to Incorporate Large-scale Geographical Descriptors on Global Processes</a><span>Castruccio, S. and Guinness, J.</span><i>Journal of the Royal Statistical Society – Series C, 66(2), 329–344</i></li>
+  </ol></div>
+  <div class="year"><h2>2016</h2><ol class="papers">
+    <li data-n="9"><a href="https://doi.org/10.1016/j.spasta.2016.03.004">Assessing the Spatio-temporal Structure of Annual and Seasonal Surface Temperature for CMIP5 and Reanalysis</a><span>Castruccio, S.</span><i>Spatial Statistics, 18, 179–193</i></li>
+    <li data-n="8"><a href="https://doi.org/10.1038/srep37074">Population Exposure to Hazardous Air Quality Due to the 2015 Fires in Equatorial Asia</a><span>Crippa, P., Castruccio, S., Archer-Nicholls, S., Lebron, G.B., Kuwata, M., Thota, A., Sumin, S., Butt, E., Wiedinmyer, C. and Spracklen, D.V.</span><i>Scientific Reports, 6, 37074</i></li>
+    <li data-n="7"><a href="https://doi.org/10.1080/10618600.2015.1086656">High-order Composite Likelihood Inference for Max-Stable Distributions and Processes</a><span>Castruccio, S., Huser, R. and Genton, M.G.</span><i>Journal of Computational and Graphical Statistics, 25(4), 1212–1229</i></li>
+    <li data-n="6"><a href="https://doi.org/10.1080/00401706.2015.1027068">Compressing an Ensemble with Statistical Models: An Algorithm for Global 3D Spatio-Temporal Temperature</a><span>Castruccio, S. and Genton, M.G.</span><i>Technometrics, 58(3), 319–328</i></li>
+  </ol></div>
+  <div class="year"><h2>2015</h2><ol class="papers">
+    <li data-n="5"><a href="https://doi.org/10.1002/sta4.77">Visuanimation in Statistics</a><span>Genton, M.G., Castruccio, S., Crippa, P., Dutta, S., Huser, R., Sun, Y. and Vettori, S.</span><i>Stat, 4, 81–96</i></li>
+  </ol></div>
+  <div class="year"><h2>2014</h2><ol class="papers">
+    <li data-n="4"><a href="https://doi.org/10.1002/sta4.44">Beyond Axial Symmetry: An Improved Class of Models for Global Data</a><span>Castruccio, S. and Genton, M.G.</span><i>Stat, 3, 48–55</i></li>
+    <li data-n="3"><a href="https://doi.org/10.1175/jcli-d-13-00099.1">Statistical Emulation of Climate Model Projections Based on Precomputed GCM Runs</a><span>Castruccio, S., McInerney, D.J., Stein, M.L., Liu, F., Jacob, R.L. and Moyer, E.J.</span><i>Journal of Climate, 27(5), 1829–1844</i></li>
+  </ol></div>
+  <div class="year"><h2>2013</h2><ol class="papers">
+    <li data-n="2"><a href="https://doi.org/10.1214/13-aoas656">Global Space-time Models for Climate Ensembles</a><span>Castruccio, S. and Stein, M.L.</span><i>Annals of Applied Statistics, 7(3), 1593–1611</i></li>
+  </ol></div>
+  <div class="year"><h2>2012</h2><ol class="papers">
+    <li data-n="1"><a href="https://doi.org/10.1007/s13253-012-0086-x">A Bayesian Approach to Spatial Prediction with Flexible Variogram Models</a><span>Castruccio, S., Bonaventura, L. and Sangalli, L.M.</span><i>Journal of Agricultural, Biological, and Environmental Statistics, 17(2), 209–227</i></li>
+  </ol></div>
+  <div class="year"><h2>Discussions, editorials and magazines</h2><ol class="papers">
+    <li data-n="4"><b>From metrics to meaning: Environmetrics and Sustainable Development Goals (SDGs)</b><span>Newlands, N., Costa, M. and Castruccio, S.</span><i>vISIon: The ISI Magazine, 1(1), 7–10, 2025</i></li>
+    <li data-n="3"><a href="https://doi.org/10.6339/22-jds204edi">Editorial: Large-Scale Spatial Data Science</a><span>Abdulah, S., Castruccio, S., Genton, M.G. and Sun, Y.</span><i>Journal of Data Science, 20(4), 437–438, 2022</i></li>
+    <li data-n="2"><b>Discussion of &#x27;Computationally Efficient Multivariate Spatio-Temporal Models for High-Dimensional Count-Valued Data&#x27;</b><span>Castruccio, S.</span><i>Bayesian Analysis, 13(1), 282–283, 2018</i></li>
+    <li data-n="1"><a href="https://doi.org/10.1007/s11749-014-0385-3">Discussion of &#x27;Comparing and Selecting Spatial Predictors using Local Criteria&#x27;</a><span>Castruccio, S. and Genton, M.G.</span><i>TEST, 24, 31–34, 2015</i></li>
+  </ol></div>
+</section>
+</main>
+<main id="talkpage" hidden>
+<section class="wrap">
+  <h1 id="presentations" tabindex="-1">Presentations</h1>
+  <nav class="toc" aria-label="Presentations"><a href="#keynotes">Keynotes</a><a href="#talks">Talks</a><a href="#posters">Posters</a><a href="#talkmap">Map</a></nav>
+  <div class="year" id="keynotes"><h2>Keynotes</h2><ol class="talks">
+    <li data-n="5"><span>GRASPA 2025, Rome, Italy</span><i>Sep 2025</i></li>
+    <li data-n="4"><span>5th International Conference on Statistics: Theory and Applications, London, UK</span><i>Aug 2023</i></li>
+    <li data-n="3"><span>ISI World Statistics Congress, TIES President's Invited Lecture, Ottawa, Canada</span><i>Jul 2023</i></li>
+    <li data-n="2"><span>RSS International Conference (discussion meeting), Cardiff, UK</span><i>Sep 2018</i></li>
+    <li data-n="1"><span>ACES 2017, University of Porto, Porto, Portugal</span><i>Dec 2017</i></li>
+  </ol></div>
+  <h2 id="talks" class="big">Talks</h2>
+  <div class="year"><h3>2026</h3><ol class="talks">
+    <li data-n="110"><span>University College London, London, United Kingdom</span><i>Oct 2026</i></li>
+    <li data-n="109"><span>Peace and Sustainability Working Group, Keough Naughton Notre Dame Centre, Dublin, Ireland</span><i>Oct 2026</i></li>
+    <li data-n="108"><span>NASA JPL UQ for Remote Sensing Inverse Problems Virtual Breakout Meeting, online</span><i>Oct 2026</i></li>
+    <li data-n="107"><span>Michigan State University, East Lansing, MI</span><i>Sep 2026</i></li>
+    <li data-n="106"><span>Oxythermal Habitat Modeling Workshop, University of Notre Dame, IN</span><i>Sep 2026</i></li>
+    <li data-n="105"><span>George Mason University, Fairfax, VA</span><i>Sep 2026</i></li>
+    <li data-n="104"><span>Università Roma 3, Roma, Italy</span><i>Jun 2026</i></li>
+    <li data-n="103"><span>Yonsei University, Seoul, South Korea</span><i>Mar 2026</i></li>
+    <li data-n="102"><span>Seoul National University, Seoul, South Korea</span><i>Mar 2026</i></li>
+  </ol></div>
+  <div class="year"><h3>2025</h3><ol class="talks">
+    <li data-n="101"><span>American Geophysical Union (AGU) fall meeting, New Orleans, LA</span><i>Dec 2025</i></li>
+    <li data-n="100"><span>Penn High School, South Bend, IN</span><i>Nov 2025</i></li>
+    <li data-n="99"><span>Air Quality Workshop, California Institute of Technology, CA</span><i>Aug 2025</i></li>
+    <li data-n="98"><span>ND Data Science Alumni Conference, Notre Dame, IN</span><i>Aug 2025</i></li>
+    <li data-n="97"><span>Joint Statistical Meeting, Nashville, TN</span><i>Aug 2025</i></li>
+    <li data-n="96"><span>Università della Calabria, Arcavacata, Italy</span><i>Jun 2025</i></li>
+    <li data-n="95"><span>Università di Bergamo, Dalmine, Italy</span><i>Jun 2025</i></li>
+    <li data-n="94"><span>The Pennsylvania State University, State College, PA</span><i>Mar 2025</i></li>
+    <li data-n="93"><span>Carnegie Mellon University, Pittsburgh, PA</span><i>Feb 2025</i></li>
+    <li data-n="92"><span>University of Chicago, Chicago, IL</span><i>Jan 2025</i></li>
+  </ol></div>
+  <div class="year"><h3>2024</h3><ol class="talks">
+    <li data-n="91"><span>University of Missouri, Columbia, MO</span><i>Oct 2024</i></li>
+    <li data-n="90"><span>2024 ENVR Workshop, National Center for Atmospheric Research, CO</span><i>Oct 2024</i></li>
+    <li data-n="88"><span>Purdue-Notre Dame Great Lakes Workshop, Purdue University, IN</span><i>Sep 2024</i></li>
+    <li data-n="87"><span>NASA Jet Propulsion Laboratory, Pasadena, CA</span><i>Aug 2024</i></li>
+    <li data-n="86"><span>Dipartimento di Statistica. Università Cattolica Del Sacro Cuore, Milano, Italy</span><i>Jun 2024</i></li>
+    <li data-n="85"><span>Dipartimento di Matematica e Fisica. Università Cattolica Del Sacro Cuore, Brescia, Italy</span><i>Jun 2024</i></li>
+    <li data-n="84"><span>IMod, Norwegian University of Science and Technology, Trondheim, Norway</span><i>Mar 2024</i></li>
+    <li data-n="83"><span>Environmental Change Initiative, University of Notre Dame, Notre Dame, IN</span><i>Feb 2024</i></li>
+  </ol></div>
+  <div class="year"><h3>2023</h3><ol class="talks">
+    <li data-n="82"><span>KAUST, Thuwal, Saudi Arabia</span><i>Jun 2023</i></li>
+  </ol></div>
+  <div class="year"><h3>2022</h3><ol class="talks">
+    <li data-n="81"><span>Physics-informed machine learning meets engineering, Alan Turing Institute, London, UK</span><i>Nov 2022</i></li>
+    <li data-n="80"><span>ENVR Workshop 2022, Brigham Young University, Provo, UT</span><i>Oct 2022</i></li>
+    <li data-n="79"><span>SIAM conference on Mathematics of Planet Earth (MPE22), online</span><i>Jul 2022</i></li>
+    <li data-n="78"><span>KAUST, Thuwal, Saudi Arabia</span><i>Jun 2022</i></li>
+    <li data-n="77"><span>Politecnico di Milano, Milano, Italy</span><i>Jun 2022</i></li>
+  </ol></div>
+  <div class="year"><h3>2021</h3><ol class="talks">
+    <li data-n="76"><span>New Bridges between Mathematics and Data Science, Valladolid, Spain</span><i>Nov 2021</i></li>
+    <li data-n="75"><span>Joint Statistical Meeting, online (invited)</span><i>Aug 2021</i></li>
+    <li data-n="74"><span>50th Meeting of the Italian Statistical Society, online</span><i>Jun 2021</i></li>
+    <li data-n="73"><span>GRASPA2021, online</span><i>Jun 2021</i></li>
+    <li data-n="72"><span>International Indian Statistical Association (IISA), online</span><i>May 2021</i></li>
+    <li data-n="71"><span>Dipartimento di Scienze Ambientali, Informatica e Statistica, Università Ca' Foscari, Venice, Italy</span><i>Apr 2021</i></li>
+  </ol></div>
+  <div class="year"><h3>2020</h3><ol class="talks">
+    <li data-n="70"><span>Joint Statistical Meeting (JSM), Online (topic-contributed)</span><i>Aug 2020</i></li>
+  </ol></div>
+  <div class="year"><h3>2019</h3><ol class="talks">
+    <li data-n="69"><span>Department of Civil &amp; Environmental Engineering &amp; Earth Sciences, University of Notre Dame, South Bend, IN</span><i>Dec 2019</i></li>
+    <li data-n="68"><span>Department of Psychology, University of Notre Dame, South Bend, IN</span><i>Sep 2019</i></li>
+    <li data-n="67"><span>Joint Statistical Meeting (JSM), Denver, CO (topic-contributed)</span><i>Aug 2019</i></li>
+    <li data-n="66"><span>University of Illinois at Urbana-Champaign, Urbana-Champaign, IL</span><i>Apr 2019</i></li>
+    <li data-n="65"><span>Workshop for Michael Stein's 60th Birthday, University of Chicago, Chicago, IL</span><i>Apr 2019</i></li>
+    <li data-n="64"><span>Michigan State University, East Lansing, MI</span><i>Feb 2019</i></li>
+  </ol></div>
+  <div class="year"><h3>2018</h3><ol class="talks">
+    <li data-n="63"><span>Baylor University, Waco, TX</span><i>Nov 2018</i></li>
+    <li data-n="62"><span>Purdue University, West Lafayette, IN</span><i>Oct 2018</i></li>
+    <li data-n="61"><span>SWGEN 2018, Boulder, CO</span><i>Oct 2018</i></li>
+    <li data-n="60"><span>ND-PUC Minisymposium on Uncertainty Quantification, South Bend, IN</span><i>Aug 2018</i></li>
+    <li data-n="59"><span>Joint Statistical Meeting (JSM), Vancouver, BC (topic-contributed)</span><i>Aug 2018</i></li>
+    <li data-n="58"><span>Agenzia nazionale per le nuove tecnologie, l'energia e lo sviluppo economico sostenibile (ENEA), Rome, Italy</span><i>Jun 2018</i></li>
+    <li data-n="57"><span>IISA 2018 International Conference on Statistics, University of Florida, Gainesville, FL</span><i>May 2018</i></li>
+  </ol></div>
+  <div class="year"><h3>2017</h3><ol class="talks">
+    <li data-n="56"><span>Environmental Change Initiative, University of Notre Dame, Notre Dame, IN</span><i>Nov 2017</i></li>
+    <li data-n="55"><span>University of Notre Dame, Notre Dame, IN</span><i>Sep 2017</i></li>
+    <li data-n="54"><span>National Center for Atmospheric Research (NCAR), Boulder, CO</span><i>Aug 2017</i></li>
+    <li data-n="53"><span>Joint Statistical Meeting (JSM), Baltimore, MD (topic-contributed)</span><i>Aug 2017</i></li>
+    <li data-n="52"><span>TIES-GRASPA 2017 Conference on Climate and Environment, Bergamo, Italy (two talks)</span><i>Aug 2017</i></li>
+    <li data-n="51"><span>ISI 2017 World Statistics Congress, Marrakech, Morocco</span><i>Jul 2017</i></li>
+    <li data-n="50"><span>Politecnico di Milano, Milano, Italy</span><i>Jun 2017</i></li>
+    <li data-n="49"><span>Workshop on Connectivity, RSS Emerging Applications Section, London, UK</span><i>May 2017</i></li>
+    <li data-n="48"><span>University of Florida, Gainesville, FL</span><i>Jan 2017</i></li>
+    <li data-n="47"><span>University of Georgia, Athens, GA</span><i>Jan 2017</i></li>
+    <li data-n="46"><span>University of Toronto, Toronto, Canada</span><i>Jan 2017</i></li>
+    <li data-n="45"><span>Colorado School of Mines, Golden, CO</span><i>Jan 2017</i></li>
+    <li data-n="44"><span>University of Notre Dame, Notre Dame, IN</span><i>Jan 2017</i></li>
+  </ol></div>
+  <div class="year"><h3>2016</h3><ol class="talks">
+    <li data-n="43"><span>Sheffield University, Sheffield, United Kingdom</span><i>Dec 2016</i></li>
+    <li data-n="42"><span>School of Mathematics and Statistics internal seminars, Newcastle University, Newcastle Upon Tyne, United Kingdom</span><i>Nov 2016</i></li>
+    <li data-n="41"><span>European Network for Business and Industrial Statistics (ENBIS), Sheffield, United Kingdom</span><i>Sep 2016</i></li>
+    <li data-n="40"><span>Royal Statistical Society 2016 International Conference, Manchester, United Kingdom</span><i>Sep 2016</i></li>
+    <li data-n="39"><span>22nd International Conference on Computational Statistics (COMPSTAT), Oviedo, Spain</span><i>Aug 2016</i></li>
+    <li data-n="38"><span>Joint Statistical Meeting (JSM), Chicago, IL</span><i>Aug 2016</i></li>
+    <li data-n="37"><span>Scalable Hierarchical Algorithms for Extreme Computing 2016, KAUST, Thuwal, Saudi Arabia</span><i>May 2016</i></li>
+    <li data-n="36"><span>Cornell University, Ithaca, NY</span><i>Apr 2016</i></li>
+    <li data-n="35"><span>Lancaster University, Lancaster, United Kingdom</span><i>Apr 2016</i></li>
+    <li data-n="34"><span>SAMSI Challenges in Computational Neuroscience, Research Triangle Park, NC</span><i>Apr 2016</i></li>
+    <li data-n="33"><span>Imperial College, London, United Kingdom</span><i>Apr 2016</i></li>
+    <li data-n="32"><span>National Center for Atmospheric Research (NCAR), Boulder, CO</span><i>Mar 2016</i></li>
+    <li data-n="31"><span>Texas A &amp; M University, College Station, TX</span><i>Mar 2016</i></li>
+    <li data-n="30"><span>Eastern North American Region (ENAR) Spring Meeting, Austin, TX</span><i>Mar 2016</i></li>
+    <li data-n="29"><span>Cambridge University, Cambridge, United Kingdom</span><i>Mar 2016</i></li>
+    <li data-n="28"><span>KAUST, Thuwal, Saudi Arabia</span><i>Jan 2016</i></li>
+  </ol></div>
+  <div class="year"><h3>2015</h3><ol class="talks">
+    <li data-n="27"><span>8th International Conference of the ERCIM WG on Computational and Methodological Statistics, London, United Kingdom</span><i>Dec 2015</i></li>
+    <li data-n="26"><span>SAMSI, Research Triangle Park, NC (teleconference)</span><i>Nov 2015</i></li>
+    <li data-n="25"><span>Department of Statistics, Warwick University, Coventry, United Kingdom</span><i>Nov 2015</i></li>
+    <li data-n="24"><span>School of Mathematics and Statistics internal seminars, Newcastle University, Newcastle Upon Tyne, United Kingdom</span><i>Oct 2015</i></li>
+    <li data-n="23"><span>Workshop on Computational Space-Time Statistics, KAUST, Thuwal, Saudi Arabia</span><i>Oct 2015</i></li>
+    <li data-n="22"><span>GRASPA 2015, Bari, Italy</span><i>Jun 2015</i></li>
+    <li data-n="21"><span>Spatial Statistics: Emerging Patterns, Avignon, France</span><i>Jun 2015</i></li>
+    <li data-n="20"><span>Centre for Doctoral Training in Cloud Computing for Big Data, Newcastle University, Newcastle Upon Tyne, United Kingdom</span><i>Apr 2015</i></li>
+  </ol></div>
+  <div class="year"><h3>2014</h3><ol class="talks">
+    <li data-n="19"><span>School of Geosciences and Civil Engineering internal seminars, Newcastle University, Newcastle Upon Tyne, United Kingdom</span><i>Nov 2014</i></li>
+    <li data-n="18"><span>School of Mathematics and Statistics internal seminars, Newcastle University, Newcastle Upon Tyne, United Kingdom</span><i>Oct 2014</i></li>
+    <li data-n="17"><span>21st International Conference on Computational Statistics (COMPSTAT), Geneva, Switzerland</span><i>Aug 2014</i></li>
+    <li data-n="16"><span>Joint Statistical Meeting (JSM), Boston, MA (topic-contributed)</span><i>Aug 2014</i></li>
+    <li data-n="15"><span>Uncertainty in Computer Models 2014 conference, Sheffield, United Kingdom</span><i>Jul 2014</i></li>
+    <li data-n="14"><span>Oxford University, Oxford, United Kingdom</span><i>May 2014</i></li>
+    <li data-n="13"><span>Newcastle University, Newcastle Upon Tyne, United Kingdom</span><i>May 2014</i></li>
+    <li data-n="12"><span>Spatial Statistics for Environmental and Energy Challenges, Showcase of 3Dxtime emulators, in a virtual reality environment, KAUST, Thuwal, Saudi Arabia</span><i>Mar 2014</i></li>
+  </ol></div>
+  <div class="year"><h3>2013</h3><ol class="talks">
+    <li data-n="11"><span>KAUST, Thuwal, Saudi Arabia</span><i>Sep 2013</i></li>
+    <li data-n="10"><span>Joint Statistical Meeting (JSM), Montreal, Quebec, Canada (contributed)</span><i>Aug 2013</i></li>
+    <li data-n="9"><span>SAMSI, Research Triangle Park, NC (teleconference)</span><i>Apr 2013</i></li>
+  </ol></div>
+  <div class="year"><h3>2012</h3><ol class="talks">
+    <li data-n="8"><span>Eidgenössische Technische Hochschule (ETH) Zürich, Zürich, Switzerland</span><i>Dec 2012</i></li>
+    <li data-n="7"><span>Universität Heidelberg, Heidelberg, Germany</span><i>Dec 2012</i></li>
+    <li data-n="6"><span>North Carolina State University, Raleigh, NC</span><i>Oct 2012</i></li>
+    <li data-n="5"><span>Joint Statistical Meeting (JSM), San Diego, CA (topic-contributed)</span><i>Aug 2012</i></li>
+    <li data-n="4"><span>Seminar on Space and space-time models for complex environmental data, Università di Bergamo, Bergamo, Italy</span><i>Jun 2012</i></li>
+    <li data-n="3"><span>International Symposium on Statistics, Purdue University, West Lafayette, IN</span><i>Jun 2012</i></li>
+  </ol></div>
+  <div class="year"><h3>2011</h3><ol class="talks">
+    <li data-n="2"><span>Joint Statistical Meeting (JSM), Miami Beach, FL (contributed)</span><i>Aug 2011</i></li>
+  </ol></div>
+  <div class="year"><h3>2008</h3><ol class="talks">
+    <li data-n="1"><span>Politecnico di Milano, Milano, Italy</span><i>Dec 2008</i></li>
+  </ol></div>
+  <div class="year" id="posters"><h2>Posters</h2><ol class="talks">
+    <li data-n="18"><span>American Geophysical Union (AGU) Fall Meeting, New Orleans, LA</span><i>Dec 2025</i></li>
+    <li data-n="17"><span>NSF CSSI/Cybertraining/SCIPE PI Meeting, Denver, CO</span><i>Jul 2025</i></li>
+    <li data-n="16"><span>SAMSI Challenges in Computational Neuroscience: Opening Workshop, Research Triangle Park, NC</span><i>Aug 2015</i></li>
+    <li data-n="15"><span>Scalable and Hierarchical Algorithms for eXtreme Computing, KAUST, Thuwal, Saudi Arabia</span><i>May 2014</i></li>
+    <li data-n="14"><span>KAUST Industry Collaboration Program Research Symposium, KAUST, Thuwal, Saudi Arabia</span><i>Apr 2014</i></li>
+    <li data-n="13"><span>Pattern Scaling Climate Model Emulators and their Applications to the new Scenario Process, NCAR, Boulder, CO</span><i>Apr 2014</i></li>
+    <li data-n="12"><span>Global Collaborative Research (GCR) Symposium, KAUST, Thuwal, Saudi Arabia</span><i>Mar 2014</i></li>
+    <li data-n="11"><span>Spatial Statistics for Environmental and Energy Challenges workshop, KAUST, Thuwal, Saudi Arabia</span><i>Mar 2014</i></li>
+    <li data-n="10"><span>Winter Enrichment Program (WEP), KAUST, Thuwal, Saudi Arabia</span><i>Jan 2014</i></li>
+    <li data-n="9"><span>Advances in Uncertainty Quantification: Methods, Algorithms and Applications workshop, KAUST, Thuwal, Saudi Arabia</span><i>Jan 2014</i></li>
+    <li data-n="8"><span>SAMSI/NCAR Workshop on Massive Datasets in Environment and Climate, NCAR, Boulder, CO</span><i>Feb 2013</i></li>
+    <li data-n="7"><span>Robust Decision-making in Climate and Energy Policy meeting, University of Chicago, Chicago, IL</span><i>Sep 2012</i></li>
+    <li data-n="6"><span>Ten Lectures on Statistical Climatology, University of Washington, Seattle, WA</span><i>Aug 2012</i></li>
+    <li data-n="5"><span>Midwest Statistics Research Colloquium, University of Wisconsin Madison, Madison, WI</span><i>Mar 2012</i></li>
+    <li data-n="4"><span>SAMSI UQ: Observations Workshop, National Climatic Data Center, Asheville, NC</span><i>Jan 2012</i></li>
+    <li data-n="3"><span>American Geophysical Union (AGU) fall meeting, San Francisco, CA</span><i>Dec 2011</i></li>
+    <li data-n="2"><span>Robust Decision-making in Climate and Energy Policy meeting, University of Chicago, Chicago, IL</span><i>Sep 2011</i></li>
+    <li data-n="1"><span>SAMSI Climate Modeling Opening Workshop, Pleasanton, CA</span><i>Aug 2011</i></li>
+  </ol></div>
+  <div id="talkmap">
+    <h2 class="big">Where I have presented</h2>
+    <div class="mapbox"><canvas id="heat2" tabindex="0" role="img" aria-label="World heat map of presentations. The lists above give every place."></canvas><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div></div>
+    <div class="ctl"><div class="row" role="group" aria-label="Zoom"><button data-z="3" aria-pressed="true">Main areas</button><button data-z="1" aria-pressed="false">North America</button><button data-z="2" aria-pressed="false">Europe and Middle East</button><button data-z="0" aria-pressed="false">Zoom out</button></div><button id="mplay">Play the years</button><label>Up to <input id="myear" type="range" min="2008" max="2026" value="2026"><b id="myl">2026</b></label></div>
+    <p class="read" aria-live="polite"><span id="mtxt"></span></p>
+    <p class="note">Drag to move the map. Zoom with + and −, with a pinch, or click the map and scroll. Heat shows keynotes, talks and posters given in person.</p>
+  </div>
+</section>
+</main>
+<main id="prizes" hidden>
+<section class="wrap">
+  <h1 id="awards" tabindex="-1">Awards</h1>
+  <div class="year"><h2>Research and service</h2><ol class="talks plain">
+    <li><span>Fellow of the American Statistical Association</span><i>2025</i></li>
+    <li><span>Gordon Bell Prize for Climate Modelling</span><i>2024</i></li>
+    <li><span>Notre Dame Collegiate Associate Professorship</span><i>2024</i></li>
+    <li><span>TIES President's invited lecture at the 2023 ISI World Statistics Congress</span><i>2023</i></li>
+    <li><span>Huisking Foundation, Inc. Assistant Professorship</span><i>2021</i></li>
+    <li><span>Abdel El-Shaarawi Early Investigator Award, The International Environmetrics Society (TIES)</span><i>2021</i></li>
+    <li><span>Early Investigator Award, American Statistical Association, Section on Statistics and the Environment</span><i>2020</i></li>
+    <li><span>Read paper before the Royal Statistical Society</span><i>2018</i></li>
+    <li><span>Wilcoxon Award for best practical application paper in the 2016 issue of Technometrics</span><i>2017</i></li>
+    <li><span>Elected Member of the International Statistical Institute (ISI)</span><i>2017</i></li>
+    <li><span>First place, KAUST Post-doctoral Research Poster Competition</span><i>2014</i></li>
+    <li><span>First place, Student Paper Award, American Statistical Association, Section on Statistics and the Environment</span><i>2013</i></li>
+    <li><span>Best poster presentation at the Statistics Midwestern Research Colloquium</span><i>2012</i></li>
+  </ol></div>
+  <div class="year"><h2>Teaching</h2><ol class="talks plain">
+    <li><span>Fellowship, United Kingdom Higher Education Academy</span><i>2017</i></li>
+    <li><span>Newcastle Teaching Award</span><i>2016</i></li>
+    <li><span>Associate Fellowship, United Kingdom Higher Education Academy</span><i>2015</i></li>
+  </ol></div>
+</section>
+</main>
+<main id="team" hidden>
+<section class="wrap">
+  <h1 id="group" tabindex="-1">The group</h1>
+  <div class="bio" id="bio"><img src="photos/portrait.webp" alt="Stefano Castruccio" width="480" height="480"><div><h3>Stefano Castruccio</h3>
+  <p>I build statistical models for the environment, from climate and weather to air quality and wind energy, in the Department of Applied and Computational Mathematics and Statistics at Notre Dame.</p>
+  <p>I studied Mathematical Engineering at the Politecnico di Milano (BSc 2005, MSc 2007) and completed my PhD in Statistics at the University of Chicago in 2013 with Michael Stein. I was then a Postdoctoral Fellow with Marc Genton at KAUST in Saudi Arabia, and a Lecturer at Newcastle University in the United Kingdom from 2014 to 2017.</p>
+  <p>I am a Fellow of the American Statistical Association and a recipient of the 2024 Gordon Bell Prize for Climate Modelling. <a href="#awards">All awards</a></p></div></div>
+  <div class="year"><h3>Positions at Notre Dame</h3><ol class="talks plain">
+    <li><span>Assistant Professor</span><i>2017 to 2021</i></li>
+    <li><span>Huisking Foundation, Inc. Assistant Professor</span><i>2021 to 2022</i></li>
+    <li><span>Associate Professor</span><i>2022 to 2024</i></li>
+    <li><span>Notre Dame Collegiate Associate Professor</span><i>2024 to 2026</i></li>
+    <li><span>Notre Dame Collegiate Professor</span><i>2026 to now</i></li>
+  </ol></div>
+  <h3 class="sub">PhD students</h3>
+  <ul class="people">
+    <li><img src="photos/zhehao-liang.jpg" alt="Zhehao Liang" width="480" height="480"><div><h4>Zhehao Liang</h4><p>Compressing climate data and modeling it in space and time. Cooks and makes music.</p></div></li>
+    <li><img src="photos/olivia-bi.jpg" alt="Olivia Bi" width="480" height="480"><div><h4>Olivia Bi</h4><p>Environmental data analysis and machine learning. Former trader who writes novels.</p></div></li>
+    <li><img src="photos/luca-menicali.jpg" alt="Luca Menicali" width="480" height="480"><div><h4>Luca Menicali</h4><p>Where the laws of nature meet neural networks. Tennis and classical music.</p></div></li>
+    <li><img src="photos/sophie-pope.jpg" alt="Sophie Pope" width="480" height="480"><div><h4>Sophie Pope</h4><p>Air quality in conflict zones and modern machine learning. Soccer, tennis and reading.</p></div></li>
+  </ul>
+  <h2 class="big" id="former">Former members</h2>
+  <div class="year"><h3>Postdocs</h3><ul class="alumni">
+    <li><b>Stephen Jane</b><span>Postdoc, 2024 to 2025</span><span>Then: Postdoctoral Research Fellow at the University of Michigan</span></li>
+    <li><b>Felipe Tagle</b><span>Postdoc, 2016 to 2019</span><span>Then: Vice President at Morgan Stanley, United Kingdom</span></li>
+  </ul></div>
+  <div class="year"><h3>PhD students</h3><ul class="alumni">
+    <li><b>Matthew Bonas</b><span>PhD 2024</span><span>Then: Data Scientist at Google, California</span></li>
+    <li><b>Jiachen Zhang</b><span>PhD 2023</span><span>Then: Assistant Professor at Augsburg University, Minnesota</span></li>
+    <li><b>Wenjing Hu</b><span>PhD 2021</span><span>Then: Senior Technical Staff at AT&amp;T</span></li>
+    <li><b>Matthew Edwards</b><span>PhD 2019, Newcastle University (mentored 2014 to 2017)</span><span>Then: Data Scientist at the National Innovation Centre for Data, United Kingdom</span></li>
+  </ul></div>
+  <div class="year"><h3>Master’s students</h3><ul class="alumni">
+    <li><b>Austin Townsend</b><span>MS 2024</span><span>Then: PhD candidate in Physics</span></li>
+    <li><b>Lizda Moncada</b><span>MS 2023</span><span>Then: PhD candidate in Mathematics</span></li>
+    <li><b>Bernardo Aquino Cruz</b><span>MS 2021</span><span>Then: Application Support Engineer at MathWorks</span></li>
+  </ul></div>
+  <div class="year"><h3>Undergraduates</h3><ul class="alumni">
+    <li><b>Kathryn Thel</b><span>BS 2022</span><span></span></li>
+    <li><b>Peng Shen</b><span>BS 2021</span><span>Then: MS student at Yale University</span></li>
+  </ul></div>
+</section>
+</main>
+<footer class="wrap">
+  <p>Department of Applied and Computational Mathematics and Statistics<br>203D Crowley Hall, University of Notre Dame</p>
+  <p><a href="mailto:scastruc@nd.edu">scastruc@nd.edu</a><br><a href="https://github.com/Env-an-Stat-group">Code on GitHub</a></p>
+</footer>
+<script>const COAST=/*COAST*/,PLACES=/*PLACES*/,SAUDI=/*SAUDI*/,SF=/*SF*/,STREETS=/*STREETS*/;</script>
+<script>/*JS*/</script>
+</body>
+</html>
