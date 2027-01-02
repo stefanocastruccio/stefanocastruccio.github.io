@@ -26,3 +26,7 @@ The opening's street scene uses `src/streets.json`, packed by `data-tools/street
 
 The scripts in `data-tools/` are only needed to rebuild the data files. Run them from this folder. They read downloads from `raw-data/`,
 which is not kept here: DataSF neighborhoods and streets, Global Wind Atlas rasters, and a Saudi Arabia border file.
+
+## Visitor statistics
+
+The site counts visits with GoatCounter, without cookies: https://stefanocastruccio.goatcounter.com. The code is at the end of `src/site.js`.
